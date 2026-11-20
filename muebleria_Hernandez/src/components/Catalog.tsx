@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
-import { PRODUCTS, CATEGORIES, BRANCHES, COLOR_VARIANTS, type BranchId } from '../data/products';
-import { normalize } from '../utils/format';
+import { BRANCHES, CATEGORIES, COLOR_VARIANTS, PRODUCTS, type BranchId } from '../data/products';
+import { filterProducts, type Order } from '../utils/search';
+import { useSearchHistory } from '../hooks/useSearchHistory';
 import { ProductCard } from './ProductCard';
-
-/** Criterios de ordenación disponibles en el catálogo. */
-export type Order = 'destacados' | 'precio-asc' | 'precio-desc' | 'nombre';
+import { HistoryTags } from './HistoryTags';
 
 type Props = {
   /** Callback para abrir el detalle de un producto desde una tarjeta. */
@@ -13,45 +12,43 @@ type Props = {
   initialQuery?: string;
   /** Categoría inicial seleccionada (vacía = todas). */
   initialCategory?: string;
+  /** Sucursal inicial seleccionada (vacía = ambas). */
+  initialBranch?: BranchId | '';
+  /** Orden inicial seleccionado. */
+  initialOrder?: Order;
+  /** Color inicial seleccionado (código o etiqueta, '' = todos). */
+  initialColor?: string;
 };
 
-export function Catalog({ onDetail, initialQuery = '', initialCategory = '' }: Props) {
+export function Catalog({
+  onDetail,
+  initialQuery = '',
+  initialCategory = '',
+  initialBranch = '',
+  initialOrder = 'destacados',
+  initialColor = '',
+}: Props) {
   const [q, setQ] = useState(initialQuery);
   const [cat, setCat] = useState(initialCategory);
-  const [branch, setBranch] = useState<'' | BranchId>('');
-  const [order, setOrder] = useState<Order>('destacados');
+  const [branch, setBranch] = useState<BranchId | ''>(initialBranch);
+  const [color, setColor] = useState(initialColor);
+  const [order, setOrder] = useState<Order>(initialOrder);
+  const { items: history, remove: removeHistory } = useSearchHistory(q);
 
-  const filtered = useMemo(() => {
-    const n = normalize(q);
-    // Filtra por categoría, sucursal y coincidencia de texto (nombre, descripción, categoría o SKU).
-    let list = PRODUCTS.filter((p) => {
-      const okCat = !cat || p.category === cat;
-      const okBranch = !branch || p.branch === branch;
-      const okQ =
-        !n ||
-        normalize(p.name).includes(n) ||
-        normalize(p.description).includes(n) ||
-        normalize(p.category).includes(n) ||
-        normalize(p.sku).includes(n);
-      return okCat && okBranch && okQ;
-    });
-    // Aplica el ordenamiento seleccionado (destacados, precio o nombre).
-    switch (order) {
-      case 'precio-asc':
-        list = [...list].sort((a, b) => a.price - b.price);
-        break;
-      case 'precio-desc':
-        list = [...list].sort((a, b) => b.price - a.price);
-        break;
-      case 'nombre':
-        // Ordena alfabéticamente con locale nativo en español.
-        list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'es'));
-        break;
-      default:
-        break;
-    }
-    return list;
-  }, [q, cat, branch, order]);
+  const filtered = useMemo(() => filterProducts(PRODUCTS, q, cat, branch, order, color), [q, cat, branch, order, color]);
+
+  const handleRemoveTag = (tag: string) => {
+    removeHistory(tag);
+    if (q === tag) setQ('');
+  };
+
+  const handleClear = () => {
+    setQ('');
+    setCat('');
+    setColor('');
+    setBranch('');
+    setOrder('destacados');
+  };
 
   return (
     <section className="catalog">
@@ -66,6 +63,7 @@ export function Catalog({ onDetail, initialQuery = '', initialCategory = '' }: P
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
+          <HistoryTags items={history} onSelect={setQ} onRemove={handleRemoveTag} />
         </div>
         <div className="field">
           <label htmlFor="category">Categoría</label>
@@ -80,7 +78,7 @@ export function Catalog({ onDetail, initialQuery = '', initialCategory = '' }: P
         </div>
         <div className="field">
           <label htmlFor="branch">Sucursal</label>
-          <select id="branch" value={branch} onChange={(e) => setBranch(e.target.value as '' | BranchId)}>
+          <select id="branch" value={branch} onChange={(e) => setBranch(e.target.value as BranchId | '')}>
             <option value="">Ambas</option>
             {Object.values(BRANCHES).map((b) => (
               <option key={b.id} value={b.id}>
@@ -103,7 +101,7 @@ export function Catalog({ onDetail, initialQuery = '', initialCategory = '' }: P
       {filtered.length === 0 ? (
         <div className="empty">
           <p>No hay productos que coincidan con tu búsqueda.</p>
-          <button type="button" className="btn" onClick={() => { setQ(''); setCat(''); setBranch(''); setOrder('destacados'); }}>
+          <button type="button" className="btn" onClick={handleClear}>
             Limpiar filtros
           </button>
         </div>

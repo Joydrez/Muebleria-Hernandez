@@ -40,6 +40,7 @@ Transmitir **profesionalismo, confianza y seguridad de compra**. La página debe
 
 ### 4.1 Header
 Blanco, **solo el logotipo oficial** a la izquierda (sin rediseñar, sin texto adicional — D-03: solo deja el logo sin texto adicional), nav grafito, fondo blanco con borde inferior. En móvil: hamburguesa.
+- **Búsqueda (RF-001):** campo de búsqueda en el header que, al activarse (click sobre el `nav-field`), dispara el `SearchDialog`. PC: el diálogo se posiciona inmediatamente debajo del campo, dimensionado máximo 1000×500 px y adaptable a pantallas menores; móvil: ocupa el total del viewport. Bloquea la interacción con el resto de la página mientras permanece abierto (`showModal()`). Cierre: botón X, click fuera del diálogo o Escape.
 
 ### 4.2 Hero (Home)
 Fondo `#F7F6F2`, titular grafito de confianza (“Muebles para tu hogar, con respaldo”), subtítulo secundario, CTA primario grafito + CTA secundario con borde madera. Fotografía realista de interior amplia (ver §5).
@@ -48,7 +49,7 @@ Fondo `#F7F6F2`, titular grafito de confianza (“Muebles para tu hogar, con res
 Blanco, borde `#E8E5DE`, foto realista 4:3, nombre grafito 15px, descripción 2 líneas `#6B6B6B`, precio grafito 16px bold, chip de categoría con acento madera tenue, bloque de sucursal y botón WhatsApp verde.
 
 ### 4.4 Catálogo
-Barra de filtros blanca: búsqueda, categoría (píldoras/chips — activo en madera tenue), sucursal, orden. Grid 1/2/3–4 columnas según breakpoint. Estado vacío grafito tenue.
+Barra de filtros blanca: búsqueda, categoría (píldoras/chips — activo en madera tenue), sucursal, orden. Grid 1/2/3–4 columnas según breakpoint. Estado vacío grafito tenue. Incluye historial de búsquedas como etiquetas (tags) con botón X, máximo 4 entradas en 2 líneas, persistido en `localStorage`.
 
 ### 4.5 Detalle
 Foto grande, título + precio, descripción completa, especificación (SKU, categoría, sucursal), CTA WhatsApp + volver.

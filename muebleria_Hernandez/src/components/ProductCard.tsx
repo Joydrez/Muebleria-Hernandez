@@ -9,9 +9,29 @@ type Props = {
   onDetail: (id: string) => void;
   /** Índice de la variante (SKU-Color) a mostrar; por defecto la primera. */
   variantIdx?: number;
+  /** 'quick' muestra solo la imagen y el precio (SearchDialog, RF-001). */
+  variant?: 'default' | 'quick';
 };
 
-export function ProductCard({ p, onDetail, variantIdx = 0 }: Props) {
+export function ProductCard({ p, onDetail, variantIdx = 0, variant = 'default' }: Props) {
+  // Variante rápida (SearchDialog): imagen + nombre + precio.
+  if (variant === 'quick') {
+    return (
+      <article className="card card-quick">
+        <button type="button" className="card-img" onClick={() => onDetail(p.id)} aria-label={`Ver ${p.name}`}>
+          <img src={p.image} alt={`${p.name} — ${p.category}`} loading="lazy" />
+        </button>
+        <div className="card-body">
+          <h3>
+            <button type="button" onClick={() => onDetail(p.id)} className="link-btn">
+              {p.name}
+            </button>
+          </h3>
+          <p className="price">{fmtPrice(p.price)}</p>
+        </div>
+      </article>
+    );
+  }
   // Índice de variante cíclico: si variantIdx supera la cantidad de colores, reinicia.
   const skuColor = p.variants[variantIdx % p.variants.length] ?? p.sku;
   // Enlace de cotización por WhatsApp con el teléfono y mensaje del producto.
