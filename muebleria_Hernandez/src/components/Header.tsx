@@ -90,7 +90,6 @@ export function Header({ view, onHome, onCatalog, onSearch, onDetail }: Props) {
           </a>
           <a
             href="#/sucursales"
-            className={view === "home" ? "active" : ""}
             onClick={(e) => {
               // Evita cambiar de vista: solo hace scroll hacia el ancla #sucursales.
               e.preventDefault();
