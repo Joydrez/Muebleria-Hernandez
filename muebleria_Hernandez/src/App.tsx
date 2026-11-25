@@ -7,7 +7,7 @@ import { Home } from './components/Home';
 import { Catalog } from './components/Catalog';
 import { ProductDetail } from './components/ProductDetail';
 import type { DialogFilters } from './components/SearchDialog';
-import './App.css';
+import './App2.css';
 
 /** Vista actual de la app; se deriva del hash de la URL. */
 type View =

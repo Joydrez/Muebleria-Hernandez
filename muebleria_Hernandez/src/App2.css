@@ -1,0 +1,2009 @@
+/* ==========================================================
+   Bodega de Muebles Hernández — App.css (Variante B: Cartel de bodega)
+   Archivo único: reemplaza el contenido de App.css y elimina
+   el import de theme-bold.css en App.tsx.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap");
+
+/* ==========================================================
+   Bodega de Muebles Hernández — estilos
+   Base sobria (blanco / crema / madera) + acentos del logo:
+   - Rojo   → acción principal, precios, hover de botones
+   - Azul   → foco, enlaces activos, detalles interactivos
+   - Amarillo → línea de marca, subrayados, resaltados puntuales
+   ========================================================== */
+
+
+:root {
+  --bg-warm: #f7f6f2;
+  --bg-white: #ffffff;
+  --ink: #292929;
+  --ink-60: #6b6b6b;
+  --border: #e8e5de;
+  --wood: #b58a57;
+  --wood-dark: #7a5a26;
+  --wa: #147a33;
+
+  /* Colores del logo */
+  --yellow-logo: #f8e000;
+  --blue-logo: #02a5e8;
+  --red-logo: #dd141c;
+
+  /* Variantes derivadas para contraste y sombras */
+  --red-dark: #b50f16;
+  --blue-dark: #0278ad; /* azul legible como texto sobre blanco */
+  --yellow-soft: rgba(248, 224, 0, 0.35);
+
+  --font-display: "Oswald", "Arial Narrow", Impact, system-ui, sans-serif;
+
+  --radius: 12px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(41, 41, 41, 0.06);
+  --shadow-md: 0 8px 24px rgba(41, 41, 41, 0.1);
+  --shadow-red: 0 8px 20px rgba(221, 20, 28, 0.28);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg-white);
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--yellow-logo);
+  color: var(--ink);
+}
+
+/* Títulos con la voz condensada del logo */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.muted,
+.short,
+.sku,
+.branch,
+.count,
+.hint {
+  color: var(--ink-60);
+}
+
+.branch {
+  margin-bottom: 4px;
+}
+
+.count {
+  font-size: 14px;
+  margin: 14px 0;
+}
+
+/* ---------- Animaciones base ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes underline-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+  padding: 10px clamp(16px, 6vw, 100px);
+  /* Crema cálido con un velo amarillo muy tenue: evoca el logo sin saturar */
+  background:
+    linear-gradient(rgba(248, 224, 0, 0.1), rgba(248, 224, 0, 0.1)),
+    rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(41, 41, 41, 0.05);
+}
+
+/* Firma de marca: línea tricolor muy fina al pie del header */
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--yellow-logo) 0%,
+    var(--yellow-logo) 55%,
+    var(--red-logo) 55%,
+    var(--red-logo) 80%,
+    var(--blue-logo) 80%,
+    var(--blue-logo) 100%
+  );
+  pointer-events: none;
+}
+
+.logo-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 4px;
+  transition: transform 0.25s var(--ease);
+}
+
+.logo-btn:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.logo-img {
+  height: 85px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 0% 30%;
+  filter: drop-shadow(0 2px 4px rgba(41, 41, 41, 0.18));
+  transition: filter 0.25s var(--ease);
+}
+
+.logo-btn:hover .logo-img {
+  filter: drop-shadow(0 4px 8px rgba(221, 20, 28, 0.3));
+}
+
+#search-header {
+  background-color: var(--bg-warm);
+}
+
+#search-header::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  margin-left: 0;
+  padding: 0 0 0 40px;
+}
+
+.nav a {
+  position: relative;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s var(--ease);
+}
+
+/* Subrayado que crece al pasar el cursor */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--red-logo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav a.active {
+  color: var(--ink);
+  border-bottom: 2px solid var(--red-logo);
+}
+
+.nav a.active::after {
+  display: none;
+}
+
+.nav.open {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  flex-direction: column;
+  background: var(--bg-white);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--yellow-logo);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  z-index: 30;
+  animation: slide-down 0.22s var(--ease);
+}
+
+.burger {
+  display: none;
+  flex-shrink: 0;
+  margin-left: auto;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.burger:hover {
+  border-color: var(--red-logo);
+  box-shadow: 0 0 0 3px rgba(221, 20, 28, 0.1);
+}
+
+/* ---------- Search in header ---------- */
+
+.nav-field {
+  flex: 1 1 300px;
+  min-width: 0;
+  max-width: 600px;
+  position: relative;
+}
+
+.nav-field input,
+.nav-field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--ink);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.nav-field input:hover,
+.nav-field select:hover {
+  border-color: var(--wood);
+}
+
+.nav-field input:focus,
+.nav-field select:focus {
+  outline: none;
+  border-color: var(--blue-logo);
+  box-shadow: 0 0 0 3px rgba(2, 165, 232, 0.22);
+}
+
+/* ---------- Mobile header ---------- */
+
+@media (max-width: 770px) {
+  .header {
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 8px 12px;
+    padding: 10px;
+  }
+
+  .logo-btn {
+    order: 1;
+  }
+
+  .logo-img {
+    height: 80px;
+    width: auto;
+  }
+
+  .burger {
+    display: block;
+    order: 2;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav-field {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+  }
+
+  .nav-field input,
+  .nav-field select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-img {
+    height: clamp(50px, 15vw, 80px);
+    width: auto;
+  }
+}
+
+/* ---------- Home ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 56px 28px;
+  display: flex;
+  flex-direction: column;
+  animation: fade-up 0.6s var(--ease) both;
+}
+
+/* Barra lateral amarilla + resplandor sutil: calidez sin ruido */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(
+    180deg,
+    var(--yellow-logo) 0%,
+    var(--yellow-logo) 70%,
+    var(--red-logo) 70%,
+    var(--red-logo) 100%
+  );
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(248, 224, 0, 0.28) 0%,
+    rgba(248, 224, 0, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 400px;
+}
+
+@media (max-width: 1200px) {
+  .hero-inner {
+    flex: auto;
+    display: block;
+  }
+}
+
+.hero h1 {
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 1.12;
+  margin: 0 0 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+.hero p {
+  max-width: 640px;
+  color: var(--ink-60);
+  margin: 0 0 22px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  align-items: center;
+}
+
+.section {
+  margin: 64px 0;
+}
+
+.section.alt {
+  background: var(--bg-warm);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+h2 {
+  position: relative;
+  font-size: 26px;
+  margin: 0 0 22px;
+  padding-bottom: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Marcador amarillo corto bajo cada h2 */
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--yellow-logo);
+  box-shadow: 52px 0 0 -1px var(--red-logo);
+  transform-origin: left;
+  animation: underline-grow 0.6s var(--ease) both;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.cat-card {
+  position: relative;
+  padding: 18px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-white);
+  font-weight: 600;
+  overflow: hidden;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+/* Barra inferior que aparece al hover */
+.cat-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--yellow-logo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.cat-card:hover {
+  border-color: var(--wood);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.cat-card:hover::after {
+  transform: scaleX(1);
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .branches {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.branch p {
+  margin: 4px 0;
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--yellow-logo);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-60);
+}
+
+.field input,
+.field select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-white);
+  color: var(--ink);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--wood);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--blue-logo);
+  box-shadow: 0 0 0 3px rgba(2, 165, 232, 0.22);
+}
+
+/* ---------- Grid & cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  animation: fade-up 0.5s var(--ease) both;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+/* Entrada escalonada de las tarjetas */
+.grid > .card:nth-child(1) { animation-delay: 0.02s; }
+.grid > .card:nth-child(2) { animation-delay: 0.06s; }
+.grid > .card:nth-child(3) { animation-delay: 0.1s; }
+.grid > .card:nth-child(4) { animation-delay: 0.14s; }
+.grid > .card:nth-child(5) { animation-delay: 0.18s; }
+.grid > .card:nth-child(6) { animation-delay: 0.22s; }
+.grid > .card:nth-child(7) { animation-delay: 0.26s; }
+.grid > .card:nth-child(8) { animation-delay: 0.3s; }
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--wood);
+  box-shadow:
+    var(--shadow-md),
+    0 3px 0 0 var(--yellow-logo);
+}
+
+.card-img {
+  background: var(--bg-warm);
+  border: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-img img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.5s var(--ease);
+}
+
+.card:hover .card-img img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.card-body h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.chip {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(181, 138, 87, 0.14);
+  color: var(--wood-dark);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-weight: 700;
+  transition: color 0.2s var(--ease);
+}
+
+.link-btn:hover {
+  color: var(--blue-dark);
+}
+
+.card-body-top,
+.card-body-bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body-bottom {
+  margin-top: auto;
+  gap: 0px;
+}
+
+.card-body-bottom > * {
+  margin: 0;
+}
+
+.card-body-top {
+  margin-bottom: auto;
+}
+
+/* Precio: único elemento en rojo de la tarjeta, así destaca sin gritar */
+.price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--red-logo);
+  margin: 4px 0;
+}
+
+.price.big {
+  font-size: 32px;
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+/* El botón sobrio se enciende en rojo del logo al interactuar */
+.btn:hover {
+  background: var(--red-logo);
+  border-color: var(--red-logo);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-red);
+}
+
+.btn:active {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn.ghost {
+  background: var(--bg-white);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn.ghost:hover {
+  background: var(--bg-white);
+  color: var(--red-logo);
+  border-color: var(--red-logo);
+  box-shadow: 0 6px 16px rgba(41, 41, 41, 0.08);
+}
+
+.btn.ghost:active {
+  background: var(--bg-warm);
+  color: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+.btn:focus-visible,
+.wa-btn:focus-visible,
+.link-btn:focus-visible,
+.burger:focus-visible,
+.logo-btn:focus-visible,
+.cat-card:focus-visible,
+.card-img:focus-visible,
+.nav a:focus-visible {
+  outline: 2px solid var(--blue-logo);
+  outline-offset: 3px;
+}
+
+.wa-btn {
+  display: inline-block;
+  background: var(--wa);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 10px;
+  width: auto;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.25s var(--ease),
+    filter 0.2s var(--ease);
+}
+
+.wa-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 18px rgba(20, 122, 51, 0.3);
+}
+
+.wa-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.wa-btn.big {
+  padding: 12px 20px;
+}
+
+.card-flat {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--bg-warm);
+  border: 1px dashed var(--wood);
+  border-radius: var(--radius);
+  animation: fade-in 0.4s var(--ease) both;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  position: relative;
+  background: var(--ink);
+  color: #fff;
+  padding: 28px 20px 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Misma firma tricolor del header, cierra la página con coherencia */
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--yellow-logo) 0%,
+    var(--yellow-logo) 55%,
+    var(--red-logo) 55%,
+    var(--red-logo) 80%,
+    var(--blue-logo) 80%,
+    var(--blue-logo) 100%
+  );
+}
+
+/* ---------- Detalle de producto ---------- */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 16px;
+  animation: fade-up 0.5s var(--ease) both;
+}
+
+@media (min-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.detail-img {
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+}
+
+.specs {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.specs div {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.specs dt {
+  font-weight: 700;
+  min-width: 100px;
+}
+
+.specs dd {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.icono-lupa {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #333; /* Color del círculo */
+  border-radius: 50%; /* Lo hace un círculo perfecto */
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.icono-lupa::after {
+  content: "";
+  position: absolute;
+  top: 12px; /* Posiciona el mango justo debajo del círculo */
+  left: 5px;
+  width: 2px;
+  height: 8px; /* Largo del mango */
+  background-color: #333; /* Color del mango */
+}
+
+/* ---------- SearchDialog (RF-001) ---------- */
+
+dialog {
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: var(--bg-white);
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+dialog[open] {
+  position: fixed;
+  /* Justo debajo de la barra de búsqueda del header. */
+  top: 116px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Ancho ampliado para que el botón X de cierre no se sobreponga con la lupa. */
+  width: min(1080px, calc(100vw - 32px));
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--yellow-logo);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(41, 41, 41, 0.22);
+  animation: dialog-in 0.25s var(--ease);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(41, 41, 41, 0.35);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.2s var(--ease);
+}
+
+@media (max-width: 770px) {
+  dialog[open] {
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100vw;
+    height: 100vh;
+    max-height: none;
+    border-radius: 0;
+    animation: fade-in 0.2s var(--ease);
+  }
+}
+
+.search-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 700px;
+}
+
+@media (max-width: 770px) {
+  .search-dialog-inner {
+    max-height: 100vh;
+  }
+}
+
+.search-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  border-radius: var(--radius-pill);
+  color: var(--ink-60);
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.search-dialog-close:hover {
+  background: var(--red-logo);
+  border-color: var(--red-logo);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.search-dialog-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  /* Padding superior amplio para dejar libre el botón X de cierre (top: 8px + alto 32px). */
+  padding: 40px 16px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-dialog-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-white);
+  color: var(--ink);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.search-dialog-search input:focus {
+  outline: none;
+  border-color: var(--blue-logo);
+  box-shadow: 0 0 0 3px rgba(2, 165, 232, 0.22);
+}
+
+.search-dialog-search .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+}
+
+.search-dialog-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-dialog-filters {
+  margin-left: auto;
+}
+
+.search-dialog-tools .history-tags {
+  flex: 1 1 auto;
+}
+
+.search-dialog-tools .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-dialog-filter-options {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: slide-down 0.2s var(--ease);
+}
+
+.search-dialog-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-dialog-filter-row label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-60);
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--ink-60);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.chip-btn:hover {
+  border-color: var(--wood);
+  color: var(--ink);
+}
+
+.chip-btn:active {
+  transform: scale(0.96);
+}
+
+.chip-btn.active {
+  background: rgba(181, 138, 87, 0.14);
+  color: var(--wood-dark);
+  border-color: var(--wood);
+  box-shadow: inset 0 -2px 0 var(--yellow-logo);
+}
+
+.search-dialog-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.search-dialog-results:empty {
+  padding: 0;
+}
+
+.search-dialog-more {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.history-tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-auto-rows: 30px;
+  grid-auto-flow: row;
+  gap: 8px;
+  max-height: 68px;
+  overflow: hidden;
+}
+
+.history-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.history-tag-value {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.history-tag-value:hover {
+  border-color: var(--blue-logo);
+  background: rgba(2, 165, 232, 0.06);
+}
+
+.history-tag-remove {
+  border: none;
+  background: none;
+  color: var(--ink-60);
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color 0.2s var(--ease);
+}
+
+.history-tag-remove:hover {
+  color: var(--red-logo);
+}
+
+.card-quick .card-body {
+  padding: 12px 14px;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   Enfoque: el CSS base es desktop; estos bloques ajustan hacia
+   abajo (laptop → tablet → móvil → móvil pequeño) y un bloque
+   extra para pantallas muy grandes. Van al final para ganar
+   en cascada a las reglas anteriores.
+   Breakpoints: 1536 · 1200 · 1024 · 770 · 640 · 480 · 360
+   ========================================================== */
+
+/* ---------- Pantallas muy grandes (≥1536px) ---------- */
+
+@media (min-width: 1536px) {
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    max-width: 1400px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .hero {
+    padding: 72px 48px;
+  }
+}
+
+/* ---------- Laptop (≤1200px) ---------- */
+
+@media (max-width: 1200px) {
+  .section {
+    margin: 52px 0;
+  }
+
+  .nav {
+    padding-left: 24px;
+  }
+}
+
+/* ---------- Tablet horizontal / laptop pequeña (≤1024px) ---------- */
+
+@media (max-width: 1024px) {
+  .header {
+    gap: 12px;
+  }
+
+  .logo-img {
+    height: 72px;
+  }
+
+  .nav {
+    gap: 14px;
+    padding-left: 12px;
+  }
+
+  .nav a {
+    font-size: 15px;
+  }
+
+  .nav-field {
+    flex-basis: 220px;
+  }
+
+  .section.alt {
+    padding: 24px;
+  }
+}
+
+/* Toolbar en tablet: 2 columnas en lugar de 4 apretadas */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Tablet vertical / móvil grande (≤770px) ---------- */
+
+@media (max-width: 770px) {
+  .container {
+    padding: 20px 16px 48px;
+  }
+
+  /* Menú desplegable a todo el ancho, con áreas táctiles amplias */
+  .nav.open {
+    left: 0;
+    right: 0;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px 16px 12px;
+    border-left: none;
+    border-right: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .nav.open a {
+    padding: 12px 4px;
+    font-size: 17px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav.open a:last-child {
+    border-bottom: none;
+  }
+
+  .nav.open a::after {
+    display: none;
+  }
+
+  .nav.open a.active {
+    color: var(--red-logo);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero {
+    padding: 36px 20px;
+    border-radius: 14px;
+  }
+
+  .hero::after {
+    width: 180px;
+    height: 180px;
+    right: -60px;
+    top: -60px;
+  }
+
+  .section {
+    margin: 40px 0;
+  }
+
+  .section.alt {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+  }
+
+  .price.big {
+    font-size: 28px;
+  }
+
+  .specs dt {
+    min-width: 90px;
+  }
+
+  /* Diálogo de búsqueda a pantalla completa, respetando notch y barra inferior */
+  dialog[open] {
+    height: 100dvh;
+  }
+
+  .search-dialog-inner {
+    max-height: 100dvh;
+    height: 100%;
+  }
+
+  .search-dialog-search {
+    padding: 48px 16px 12px;
+    padding-top: calc(48px + env(safe-area-inset-top, 0px));
+  }
+
+  .search-dialog-close {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .search-dialog-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-dialog-filters {
+    margin-left: 0;
+  }
+
+  .search-dialog-results {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- Móvil (≤640px) ---------- */
+
+@media (max-width: 640px) {
+  .toolbar {
+    padding: 14px;
+    border-left-width: 3px;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+  }
+
+  .grid {
+    gap: 16px;
+  }
+
+  /* Botones de tarjeta a ancho completo: más fáciles de tocar */
+  .card-body-bottom .btn,
+  .card-body-bottom .wa-btn {
+    display: block;
+    width: 100%;
+  }
+
+  .detail-grid {
+    gap: 18px;
+  }
+
+  .row > .btn,
+  .row > .wa-btn {
+    flex: 1 1 auto;
+  }
+
+  .history-tags {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
+/* ---------- Móvil pequeño (≤480px) ---------- */
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 28px 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 8vw, 34px);
+  }
+
+  .hero .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .row > .btn,
+  .hero .row > .wa-btn {
+    width: 100%;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cat-card {
+    padding: 16px 12px;
+  }
+
+  .specs div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .specs dt {
+    min-width: 0;
+  }
+
+  .search-dialog-search {
+    gap: 6px;
+  }
+}
+
+/* ---------- Móvil muy pequeño (≤360px) ---------- */
+
+@media (max-width: 360px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .card-body {
+    padding: 14px 12px;
+  }
+
+  .btn,
+  .wa-btn {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Móvil en horizontal (poca altura) ----------
+   El header sticky ocuparía demasiado alto: lo compactamos. */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .logo-img {
+    height: 48px;
+  }
+
+  .hero {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  dialog[open] {
+    top: 0;
+  }
+}
+
+/* ---------- Dispositivos táctiles (sin hover real) ----------
+   Evita hovers "pegados" tras un toque y asegura áreas de 44px. */
+
+@media (hover: none) and (pointer: coarse) {
+  .card:hover,
+  .cat-card:hover,
+  .btn:hover,
+  .wa-btn:hover,
+  .logo-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .card:hover .card-img img {
+    transform: none;
+  }
+
+  .card:hover {
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn,
+  .wa-btn,
+  .chip-btn,
+  .burger,
+  .nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav.open a {
+    justify-content: flex-start;
+  }
+
+  .chip-btn {
+    min-height: 38px;
+  }
+
+  .history-tag-remove {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  /* Feedback táctil en lugar de hover */
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .card:active {
+    border-color: var(--wood);
+  }
+}
+
+/* ---------- Impresión (ficha de producto) ---------- */
+
+@media print {
+  .header,
+  .footer,
+  .toolbar,
+  .wa-btn,
+  .burger,
+  dialog {
+    display: none !important;
+  }
+
+  .card,
+  .detail-grid {
+    animation: none;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+/* ---------- Movimiento reducido (accesibilidad) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+
+  .card:hover,
+  .cat-card:hover,
+  .btn:hover,
+  .wa-btn:hover,
+  .logo-btn:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   VARIANTE B — Cartel de bodega (sobrescribe la base)
+   Debe ir después de todo lo anterior para ganar en cascada.
+   ========================================================== */
+
+:root {
+  --header-yellow: #f8e000;
+}
+
+/* ---------- Header amarillo integrado con el logo ---------- */
+
+.header {
+  background: linear-gradient(180deg, #f8e000 0%, #f5dc00 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: 0 4px 0 0 var(--ink);
+}
+
+/* La firma tricolor se reemplaza por la sombra sólida oscura */
+.header::after {
+  display: none;
+}
+
+.logo-img {
+  border-radius: 0;
+  filter: none;
+}
+
+.logo-btn:hover .logo-img {
+  filter: none;
+}
+
+.nav a {
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+.nav a::after {
+  background: var(--ink);
+}
+
+/* Enlace activo como pastilla roja */
+.nav a.active {
+  opacity: 1;
+  background: var(--red-logo);
+  color: #fff;
+  border-bottom: none;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+}
+
+.nav-field input,
+.nav-field select,
+#search-header {
+  background-color: #fff;
+  border-color: rgba(41, 41, 41, 0.25);
+}
+
+.burger {
+  background: #fff;
+  border-color: var(--ink);
+}
+
+/* Menú móvil: vuelve a fondo blanco con enlace activo en texto rojo */
+.nav.open {
+  border-top: 3px solid var(--ink);
+}
+
+.nav.open a {
+  opacity: 1;
+}
+
+.nav.open a.active {
+  background: transparent;
+  color: var(--red-dark);
+  border-radius: 0;
+  padding: 12px 4px;
+}
+
+/* ---------- Hero oscuro con acentos del logo ---------- */
+
+.hero {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.hero h1 {
+  color: #fff;
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero::before {
+  width: 8px;
+}
+
+.hero::after {
+  background: radial-gradient(
+    circle,
+    rgba(248, 224, 0, 0.22) 0%,
+    rgba(248, 224, 0, 0) 70%
+  );
+}
+
+/* ---------- Botones: el rojo es la acción principal ---------- */
+
+.btn {
+  background: var(--red-logo);
+  border-color: var(--red-logo);
+  color: #fff;
+}
+
+.btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 8px 20px rgba(41, 41, 41, 0.28);
+}
+
+.btn:active {
+  background: #000;
+  border-color: #000;
+}
+
+.btn.ghost {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn.ghost:hover {
+  background: var(--header-yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.btn.ghost:active {
+  background: #eed500;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* En el hero oscuro, el botón secundario conserva buen contraste */
+.hero .btn.ghost {
+  border-color: transparent;
+}
+
+/* ---------- Títulos de sección ---------- */
+
+h2 {
+  padding-bottom: 0;
+  padding-left: 14px;
+  border-left: 6px solid var(--blue-logo);
+}
+
+h2::after {
+  display: none;
+}
+
+/* ---------- Categorías y tarjetas ---------- */
+
+.cat-card::after {
+  background: var(--red-logo);
+}
+
+.cat-card:hover {
+  border-color: var(--ink);
+}
+
+.card:hover {
+  border-color: var(--ink);
+  box-shadow:
+    var(--shadow-md),
+    0 4px 0 0 var(--red-logo);
+}
+
+/* Precio como etiqueta de bodega */
+.price {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--header-yellow);
+  color: var(--ink);
+  padding: 2px 10px;
+  border-radius: 6px;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease);
+}
+
+.card:hover .price {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.price.big {
+  padding: 4px 14px;
+}
+
+.chip {
+  background: rgba(2, 165, 232, 0.12);
+  color: var(--blue-dark);
+}
+
+.toolbar {
+  border-left-color: var(--blue-logo);
+}
+
+.link-btn:hover {
+  color: var(--red-logo);
+}
+
+/* ---------- Footer y diálogo ---------- */
+
+.footer {
+  border-top: 6px solid var(--header-yellow);
+}
+
+.footer::before {
+  display: none;
+}
+
+dialog[open] {
+  border-top-color: var(--red-logo);
+}
+
+.chip-btn.active {
+  background: var(--header-yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+/* El hover "pegado" de la etiqueta de precio no aplica en táctiles */
+@media (hover: none) and (pointer: coarse) {
+  .card:hover .price {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .price,
+  .card:hover .price {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   LAYOUT DE LA APP (footer al fondo + transición entre vistas)
+   ========================================================== */
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app > main.container {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Fundido suave al cambiar de vista */
+@keyframes view-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+main.container > * {
+  animation: view-in 0.3s var(--ease) both;
+}
+
+.detail {
+  padding: 24px 0;
+}
