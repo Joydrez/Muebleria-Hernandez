@@ -1,19 +1,16 @@
 /* ==========================================================
-   Bodega de Muebles Hernández — App.css (Variante B: Cartel de bodega)
-   Archivo único: reemplaza el contenido de App.css y elimina
-   el import de theme-bold.css en App.tsx.
+   Bodega de Muebles Hernández — App.css
+   Diseño "Cartel de bodega"
+
+   Base blanca/crema para que los productos respiren, con los
+   colores del logo usados con intención:
+   - Amarillo → header, etiqueta de precio, filtro activo, footer
+   - Rojo     → acción principal (botones), menú activo, hovers
+   - Azul     → foco de inputs, títulos de sección, chips
+   - Oscuro   → hero, sombra del header, footer
    ========================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap");
-
-/* ==========================================================
-   Bodega de Muebles Hernández — estilos
-   Base sobria (blanco / crema / madera) + acentos del logo:
-   - Rojo   → acción principal, precios, hover de botones
-   - Azul   → foco, enlaces activos, detalles interactivos
-   - Amarillo → línea de marca, subrayados, resaltados puntuales
-   ========================================================== */
-
 
 :root {
   --bg-warm: #f7f6f2;
@@ -30,10 +27,9 @@
   --blue-logo: #02a5e8;
   --red-logo: #dd141c;
 
-  /* Variantes derivadas para contraste y sombras */
+  /* Variantes derivadas para contraste */
   --red-dark: #b50f16;
   --blue-dark: #0278ad; /* azul legible como texto sobre blanco */
-  --yellow-soft: rgba(248, 224, 0, 0.35);
 
   --font-display: "Oswald", "Arial Narrow", Impact, system-ui, sans-serif;
 
@@ -42,7 +38,6 @@
 
   --shadow-sm: 0 1px 2px rgba(41, 41, 41, 0.06);
   --shadow-md: 0 8px 24px rgba(41, 41, 41, 0.1);
-  --shadow-red: 0 8px 20px rgba(221, 20, 28, 0.28);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -101,10 +96,32 @@ h3 {
   letter-spacing: 0.01em;
 }
 
+/* ---------- Layout de la app ---------- */
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app > main.container {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 28px 20px 64px;
+}
+
+/* Fundido suave al cambiar de vista */
+main.container > * {
+  animation: fade-in 0.3s var(--ease) both;
+}
+
+.detail {
+  padding: 24px 0;
 }
 
 .muted,
@@ -125,7 +142,7 @@ h3 {
   margin: 14px 0;
 }
 
-/* ---------- Animaciones base ---------- */
+/* ---------- Animaciones ---------- */
 
 @keyframes fade-up {
   from {
@@ -158,16 +175,18 @@ h3 {
   }
 }
 
-@keyframes underline-grow {
+@keyframes dialog-in {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
   }
   to {
-    transform: scaleX(1);
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header: amarillo integrado con el logo ---------- */
 
 .header {
   position: sticky;
@@ -180,34 +199,8 @@ h3 {
   width: 100%;
   gap: 16px;
   padding: 10px clamp(16px, 6vw, 100px);
-  /* Crema cálido con un velo amarillo muy tenue: evoca el logo sin saturar */
-  background:
-    linear-gradient(rgba(248, 224, 0, 0.1), rgba(248, 224, 0, 0.1)),
-    rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 12px rgba(41, 41, 41, 0.05);
-}
-
-/* Firma de marca: línea tricolor muy fina al pie del header */
-.header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--yellow-logo) 0%,
-    var(--yellow-logo) 55%,
-    var(--red-logo) 55%,
-    var(--red-logo) 80%,
-    var(--blue-logo) 80%,
-    var(--blue-logo) 100%
-  );
-  pointer-events: none;
+  background: var(--yellow-logo);
+  box-shadow: 0 4px 0 0 var(--ink);
 }
 
 .logo-btn {
@@ -226,17 +219,10 @@ h3 {
   height: 85px;
   width: auto;
   object-fit: contain;
-  border-radius: 0% 30%;
-  filter: drop-shadow(0 2px 4px rgba(41, 41, 41, 0.18));
-  transition: filter 0.25s var(--ease);
-}
-
-.logo-btn:hover .logo-img {
-  filter: drop-shadow(0 4px 8px rgba(221, 20, 28, 0.3));
 }
 
 #search-header {
-  background-color: var(--bg-warm);
+  background-color: #fff;
 }
 
 #search-header::-webkit-search-cancel-button {
@@ -259,10 +245,14 @@ h3 {
   font-size: 16px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-60);
+  color: var(--ink);
+  opacity: 0.75;
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
-  transition: color 0.2s var(--ease);
+  transition:
+    opacity 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
 }
 
 /* Subrayado que crece al pasar el cursor */
@@ -273,23 +263,28 @@ h3 {
   right: 0;
   bottom: -2px;
   height: 2px;
-  background: var(--red-logo);
+  background: var(--ink);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.28s var(--ease);
 }
 
 .nav a:hover {
-  color: var(--ink);
+  opacity: 1;
 }
 
 .nav a:hover::after {
   transform: scaleX(1);
 }
 
+/* Enlace activo como pastilla roja */
 .nav a.active {
-  color: var(--ink);
-  border-bottom: 2px solid var(--red-logo);
+  opacity: 1;
+  background: var(--red-logo);
+  color: #fff;
+  border-bottom: none;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
 }
 
 .nav a.active::after {
@@ -305,19 +300,23 @@ h3 {
   background: var(--bg-white);
   padding: 16px;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--yellow-logo);
+  border-top: 3px solid var(--ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow-md);
   z-index: 30;
   animation: slide-down 0.22s var(--ease);
 }
 
+.nav.open a {
+  opacity: 1;
+}
+
 .burger {
   display: none;
   flex-shrink: 0;
   margin-left: auto;
-  background: var(--bg-white);
-  border: 1px solid var(--border);
+  background: #fff;
+  border: 1px solid var(--ink);
   border-radius: 8px;
   padding: 6px 10px;
   transition:
@@ -327,10 +326,10 @@ h3 {
 
 .burger:hover {
   border-color: var(--red-logo);
-  box-shadow: 0 0 0 3px rgba(221, 20, 28, 0.1);
+  box-shadow: 0 0 0 3px rgba(221, 20, 28, 0.15);
 }
 
-/* ---------- Search in header ---------- */
+/* ---------- Búsqueda en el header ---------- */
 
 .nav-field {
   flex: 1 1 300px;
@@ -345,7 +344,8 @@ h3 {
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
-  border: 1px solid var(--border);
+  background-color: #fff;
+  border: 1px solid rgba(41, 41, 41, 0.25);
   border-radius: 10px;
   color: var(--ink);
   transition:
@@ -355,68 +355,14 @@ h3 {
 
 .nav-field input:hover,
 .nav-field select:hover {
-  border-color: var(--wood);
+  border-color: var(--ink);
 }
 
 .nav-field input:focus,
 .nav-field select:focus {
   outline: none;
   border-color: var(--blue-logo);
-  box-shadow: 0 0 0 3px rgba(2, 165, 232, 0.22);
-}
-
-/* ---------- Mobile header ---------- */
-
-@media (max-width: 770px) {
-  .header {
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 8px 12px;
-    padding: 10px;
-  }
-
-  .logo-btn {
-    order: 1;
-  }
-
-  .logo-img {
-    height: 80px;
-    width: auto;
-  }
-
-  .burger {
-    display: block;
-    order: 2;
-  }
-
-  .nav {
-    display: none;
-  }
-
-  .nav.open {
-    display: flex;
-  }
-
-  .nav-field {
-    order: 3;
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin-top: 4px;
-  }
-
-  .nav-field input,
-  .nav-field select {
-    width: 100%;
-  }
-}
-
-@media (max-width: 400px) {
-  .logo-img {
-    height: clamp(50px, 15vw, 80px);
-    width: auto;
-  }
+  box-shadow: 0 0 0 3px rgba(2, 165, 232, 0.28);
 }
 
 /* ---------- Home ---------- */
@@ -424,8 +370,9 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--bg-warm);
-  border: 1px solid var(--border);
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
   border-radius: 16px;
   padding: 56px 28px;
   display: flex;
@@ -433,14 +380,14 @@ h3 {
   animation: fade-up 0.6s var(--ease) both;
 }
 
-/* Barra lateral amarilla + resplandor sutil: calidez sin ruido */
+/* Barra lateral amarilla/roja */
 .hero::before {
   content: "";
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: 6px;
+  width: 8px;
   background: linear-gradient(
     180deg,
     var(--yellow-logo) 0%,
@@ -450,6 +397,7 @@ h3 {
   );
 }
 
+/* Resplandor amarillo sutil */
 .hero::after {
   content: "";
   position: absolute;
@@ -460,7 +408,7 @@ h3 {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(248, 224, 0, 0.28) 0%,
+    rgba(248, 224, 0, 0.22) 0%,
     rgba(248, 224, 0, 0) 70%
   );
   pointer-events: none;
@@ -474,13 +422,6 @@ h3 {
   flex: 1 1 400px;
 }
 
-@media (max-width: 1200px) {
-  .hero-inner {
-    flex: auto;
-    display: block;
-  }
-}
-
 .hero h1 {
   font-size: clamp(30px, 4.4vw, 50px);
   line-height: 1.12;
@@ -488,11 +429,12 @@ h3 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.015em;
+  color: #fff;
 }
 
 .hero p {
   max-width: 640px;
-  color: var(--ink-60);
+  color: rgba(255, 255, 255, 0.78);
   margin: 0 0 22px;
 }
 
@@ -514,28 +456,14 @@ h3 {
   padding: 28px;
 }
 
+/* Título de sección con barra azul */
 h2 {
-  position: relative;
   font-size: 26px;
   margin: 0 0 22px;
-  padding-bottom: 10px;
+  padding-left: 14px;
+  border-left: 6px solid var(--blue-logo);
   font-weight: 700;
   text-transform: uppercase;
-}
-
-/* Marcador amarillo corto bajo cada h2 */
-h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 48px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--yellow-logo);
-  box-shadow: 52px 0 0 -1px var(--red-logo);
-  transform-origin: left;
-  animation: underline-grow 0.6s var(--ease) both;
 }
 
 .cat-grid {
@@ -558,7 +486,7 @@ h2::after {
     box-shadow 0.25s var(--ease);
 }
 
-/* Barra inferior que aparece al hover */
+/* Barra roja inferior que aparece al hover */
 .cat-card::after {
   content: "";
   position: absolute;
@@ -566,14 +494,14 @@ h2::after {
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--yellow-logo);
+  background: var(--red-logo);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s var(--ease);
 }
 
 .cat-card:hover {
-  border-color: var(--wood);
+  border-color: var(--ink);
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
 }
@@ -588,12 +516,6 @@ h2::after {
   gap: 16px;
 }
 
-@media (min-width: 768px) {
-  .branches {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 .branch p {
   margin: 4px 0;
 }
@@ -606,15 +528,9 @@ h2::after {
   gap: 14px;
   background: var(--bg-warm);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--yellow-logo);
+  border-left: 4px solid var(--blue-logo);
   border-radius: var(--radius);
   padding: 16px;
-}
-
-@media (min-width: 768px) {
-  .toolbar {
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-  }
 }
 
 .field {
@@ -653,30 +569,12 @@ h2::after {
   box-shadow: 0 0 0 3px rgba(2, 165, 232, 0.22);
 }
 
-/* ---------- Grid & cards ---------- */
+/* ---------- Grid y tarjetas ---------- */
 
 .grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-}
-
-@media (min-width: 640px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1280px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 .card {
@@ -706,10 +604,10 @@ h2::after {
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: var(--wood);
+  border-color: var(--ink);
   box-shadow:
     var(--shadow-md),
-    0 3px 0 0 var(--yellow-logo);
+    0 4px 0 0 var(--red-logo);
 }
 
 .card-img {
@@ -748,8 +646,8 @@ h2::after {
 .chip {
   display: inline-block;
   align-self: flex-start;
-  background: rgba(181, 138, 87, 0.14);
-  color: var(--wood-dark);
+  background: rgba(2, 165, 232, 0.12);
+  color: var(--blue-dark);
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-size: 12px;
@@ -767,7 +665,7 @@ h2::after {
 }
 
 .link-btn:hover {
-  color: var(--blue-dark);
+  color: var(--red-logo);
 }
 
 .card-body-top,
@@ -789,26 +687,39 @@ h2::after {
   margin-bottom: auto;
 }
 
-/* Precio: único elemento en rojo de la tarjeta, así destaca sin gritar */
+/* Precio como etiqueta de bodega */
 .price {
+  display: inline-block;
+  align-self: flex-start;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 20px;
-  color: var(--red-logo);
+  background: var(--yellow-logo);
+  color: var(--ink);
+  padding: 2px 10px;
+  border-radius: 6px;
   margin: 4px 0;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease);
+}
+
+.card:hover .price {
+  transform: rotate(0deg) scale(1.04);
 }
 
 .price.big {
   font-size: 32px;
+  padding: 4px 14px;
 }
 
 /* ---------- Botones ---------- */
 
 .btn {
   display: inline-block;
-  background: var(--ink);
+  background: var(--red-logo);
   color: #fff;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--red-logo);
   border-radius: var(--radius-pill);
   padding: 10px 18px;
   text-decoration: none;
@@ -821,38 +732,42 @@ h2::after {
     box-shadow 0.25s var(--ease);
 }
 
-/* El botón sobrio se enciende en rojo del logo al interactuar */
 .btn:hover {
-  background: var(--red-logo);
-  border-color: var(--red-logo);
+  background: var(--ink);
+  border-color: var(--ink);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-red);
+  box-shadow: 0 8px 20px rgba(41, 41, 41, 0.28);
 }
 
 .btn:active {
-  background: var(--red-dark);
-  border-color: var(--red-dark);
+  background: #000;
+  border-color: #000;
   transform: translateY(0);
   box-shadow: none;
 }
 
 .btn.ghost {
-  background: var(--bg-white);
+  background: #fff;
   color: var(--ink);
   border-color: var(--border);
 }
 
 .btn.ghost:hover {
-  background: var(--bg-white);
-  color: var(--red-logo);
-  border-color: var(--red-logo);
-  box-shadow: 0 6px 16px rgba(41, 41, 41, 0.08);
+  background: var(--yellow-logo);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
 }
 
 .btn.ghost:active {
-  background: var(--bg-warm);
-  color: var(--red-dark);
-  border-color: var(--red-dark);
+  background: #eed500;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* En el hero oscuro, el botón secundario no necesita borde */
+.hero .btn.ghost {
+  border-color: transparent;
 }
 
 .btn:focus-visible,
@@ -918,31 +833,12 @@ h2::after {
 /* ---------- Footer ---------- */
 
 .footer {
-  position: relative;
   background: var(--ink);
   color: #fff;
+  border-top: 6px solid var(--yellow-logo);
   padding: 28px 20px 24px;
   text-align: center;
   font-size: 14px;
-}
-
-/* Misma firma tricolor del header, cierra la página con coherencia */
-.footer::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--yellow-logo) 0%,
-    var(--yellow-logo) 55%,
-    var(--red-logo) 55%,
-    var(--red-logo) 80%,
-    var(--blue-logo) 80%,
-    var(--blue-logo) 100%
-  );
 }
 
 /* ---------- Detalle de producto ---------- */
@@ -953,12 +849,6 @@ h2::after {
   gap: 24px;
   margin-top: 16px;
   animation: fade-up 0.5s var(--ease) both;
-}
-
-@media (min-width: 768px) {
-  .detail-grid {
-    grid-template-columns: 1.2fr 1fr;
-  }
 }
 
 .detail-img {
@@ -989,16 +879,6 @@ h2::after {
 
 .specs dd {
   margin: 0;
-}
-
-@media (max-width: 480px) {
-  body {
-    overflow-x: hidden;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .icono-lupa {
@@ -1049,21 +929,10 @@ dialog[open] {
   flex-direction: column;
   background: var(--bg-white);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--yellow-logo);
+  border-top: 3px solid var(--red-logo);
   border-radius: var(--radius);
   box-shadow: 0 24px 60px rgba(41, 41, 41, 0.22);
   animation: dialog-in 0.25s var(--ease);
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
 }
 
 dialog::backdrop {
@@ -1072,29 +941,10 @@ dialog::backdrop {
   animation: fade-in 0.2s var(--ease);
 }
 
-@media (max-width: 770px) {
-  dialog[open] {
-    top: 0;
-    left: 0;
-    transform: none;
-    width: 100vw;
-    height: 100vh;
-    max-height: none;
-    border-radius: 0;
-    animation: fade-in 0.2s var(--ease);
-  }
-}
-
 .search-dialog-inner {
   display: flex;
   flex-direction: column;
   max-height: 700px;
-}
-
-@media (max-width: 770px) {
-  .search-dialog-inner {
-    max-height: 100vh;
-  }
 }
 
 .search-dialog-close {
@@ -1228,10 +1078,9 @@ dialog::backdrop {
 }
 
 .chip-btn.active {
-  background: rgba(181, 138, 87, 0.14);
-  color: var(--wood-dark);
-  border-color: var(--wood);
-  box-shadow: inset 0 -2px 0 var(--yellow-logo);
+  background: var(--yellow-logo);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .search-dialog-results {
@@ -1308,12 +1157,44 @@ dialog::backdrop {
 
 /* ==========================================================
    RESPONSIVE
-   Enfoque: el CSS base es desktop; estos bloques ajustan hacia
-   abajo (laptop → tablet → móvil → móvil pequeño) y un bloque
-   extra para pantallas muy grandes. Van al final para ganar
-   en cascada a las reglas anteriores.
-   Breakpoints: 1536 · 1200 · 1024 · 770 · 640 · 480 · 360
+   Se escribe de lo más amplio a lo más angosto y va al final
+   para ganar en cascada.
+   Breakpoints: 1536 · 1280 · 1200 · 1024 · 770 · 640 · 480 · 360
    ========================================================== */
+
+/* ---------- Mínimos (mobile-first de grids) ---------- */
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .branches {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 
 /* ---------- Pantallas muy grandes (≥1536px) ---------- */
 
@@ -1338,6 +1219,11 @@ dialog::backdrop {
 /* ---------- Laptop (≤1200px) ---------- */
 
 @media (max-width: 1200px) {
+  .hero-inner {
+    flex: auto;
+    display: block;
+  }
+
   .section {
     margin: 52px 0;
   }
@@ -1394,8 +1280,33 @@ dialog::backdrop {
     padding: 20px 16px 48px;
   }
 
-  /* Menú desplegable a todo el ancho, con áreas táctiles amplias */
+  /* Header en dos filas: logo + burger, y búsqueda debajo */
+  .header {
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 8px 12px;
+    padding: 10px;
+  }
+
+  .logo-btn {
+    order: 1;
+  }
+
+  .logo-img {
+    height: 80px;
+  }
+
+  .burger {
+    display: block;
+    order: 2;
+  }
+
+  .nav {
+    display: none;
+  }
+
   .nav.open {
+    display: flex;
     left: 0;
     right: 0;
     align-items: stretch;
@@ -1420,9 +1331,26 @@ dialog::backdrop {
     display: none;
   }
 
+  /* En el menú móvil el activo va como texto rojo, no como pastilla */
   .nav.open a.active {
-    color: var(--red-logo);
-    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--red-dark);
+    border-radius: 0;
+    padding: 12px 4px;
+  }
+
+  .nav-field {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+  }
+
+  .nav-field input,
+  .nav-field select {
+    width: 100%;
   }
 
   .hero {
@@ -1461,7 +1389,14 @@ dialog::backdrop {
 
   /* Diálogo de búsqueda a pantalla completa, respetando notch y barra inferior */
   dialog[open] {
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100vw;
     height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    animation: fade-in 0.2s var(--ease);
   }
 
   .search-dialog-inner {
@@ -1540,6 +1475,14 @@ dialog::backdrop {
 /* ---------- Móvil pequeño (≤480px) ---------- */
 
 @media (max-width: 480px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero {
     padding: 28px 16px;
   }
@@ -1577,6 +1520,12 @@ dialog::backdrop {
 
   .search-dialog-search {
     gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-img {
+    height: clamp(50px, 15vw, 80px);
   }
 }
 
@@ -1648,6 +1597,10 @@ dialog::backdrop {
     box-shadow: var(--shadow-sm);
   }
 
+  .card:hover .price {
+    transform: rotate(-1.5deg);
+  }
+
   .btn,
   .wa-btn,
   .chip-btn,
@@ -1678,7 +1631,7 @@ dialog::backdrop {
   }
 
   .card:active {
-    border-color: var(--wood);
+    border-color: var(--ink);
   }
 }
 
@@ -1724,286 +1677,9 @@ dialog::backdrop {
   .logo-btn:hover {
     transform: none;
   }
-}
 
-/* ==========================================================
-   VARIANTE B — Cartel de bodega (sobrescribe la base)
-   Debe ir después de todo lo anterior para ganar en cascada.
-   ========================================================== */
-
-:root {
-  --header-yellow: #f8e000;
-}
-
-/* ---------- Header amarillo integrado con el logo ---------- */
-
-.header {
-  background: linear-gradient(180deg, #f8e000 0%, #f5dc00 100%);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom: none;
-  box-shadow: 0 4px 0 0 var(--ink);
-}
-
-/* La firma tricolor se reemplaza por la sombra sólida oscura */
-.header::after {
-  display: none;
-}
-
-.logo-img {
-  border-radius: 0;
-  filter: none;
-}
-
-.logo-btn:hover .logo-img {
-  filter: none;
-}
-
-.nav a {
-  color: var(--ink);
-  opacity: 0.75;
-}
-
-.nav a:hover {
-  opacity: 1;
-}
-
-.nav a::after {
-  background: var(--ink);
-}
-
-/* Enlace activo como pastilla roja */
-.nav a.active {
-  opacity: 1;
-  background: var(--red-logo);
-  color: #fff;
-  border-bottom: none;
-  border-radius: var(--radius-pill);
-  padding: 6px 14px;
-}
-
-.nav-field input,
-.nav-field select,
-#search-header {
-  background-color: #fff;
-  border-color: rgba(41, 41, 41, 0.25);
-}
-
-.burger {
-  background: #fff;
-  border-color: var(--ink);
-}
-
-/* Menú móvil: vuelve a fondo blanco con enlace activo en texto rojo */
-.nav.open {
-  border-top: 3px solid var(--ink);
-}
-
-.nav.open a {
-  opacity: 1;
-}
-
-.nav.open a.active {
-  background: transparent;
-  color: var(--red-dark);
-  border-radius: 0;
-  padding: 12px 4px;
-}
-
-/* ---------- Hero oscuro con acentos del logo ---------- */
-
-.hero {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-
-.hero h1 {
-  color: #fff;
-}
-
-.hero p {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.hero::before {
-  width: 8px;
-}
-
-.hero::after {
-  background: radial-gradient(
-    circle,
-    rgba(248, 224, 0, 0.22) 0%,
-    rgba(248, 224, 0, 0) 70%
-  );
-}
-
-/* ---------- Botones: el rojo es la acción principal ---------- */
-
-.btn {
-  background: var(--red-logo);
-  border-color: var(--red-logo);
-  color: #fff;
-}
-
-.btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  box-shadow: 0 8px 20px rgba(41, 41, 41, 0.28);
-}
-
-.btn:active {
-  background: #000;
-  border-color: #000;
-}
-
-.btn.ghost {
-  background: #fff;
-  color: var(--ink);
-  border-color: var(--border);
-}
-
-.btn.ghost:hover {
-  background: var(--header-yellow);
-  color: var(--ink);
-  border-color: var(--ink);
-  box-shadow: none;
-}
-
-.btn.ghost:active {
-  background: #eed500;
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-/* En el hero oscuro, el botón secundario conserva buen contraste */
-.hero .btn.ghost {
-  border-color: transparent;
-}
-
-/* ---------- Títulos de sección ---------- */
-
-h2 {
-  padding-bottom: 0;
-  padding-left: 14px;
-  border-left: 6px solid var(--blue-logo);
-}
-
-h2::after {
-  display: none;
-}
-
-/* ---------- Categorías y tarjetas ---------- */
-
-.cat-card::after {
-  background: var(--red-logo);
-}
-
-.cat-card:hover {
-  border-color: var(--ink);
-}
-
-.card:hover {
-  border-color: var(--ink);
-  box-shadow:
-    var(--shadow-md),
-    0 4px 0 0 var(--red-logo);
-}
-
-/* Precio como etiqueta de bodega */
-.price {
-  display: inline-block;
-  align-self: flex-start;
-  background: var(--header-yellow);
-  color: var(--ink);
-  padding: 2px 10px;
-  border-radius: 6px;
-  transform: rotate(-1.5deg);
-  transform-origin: left center;
-  transition: transform 0.25s var(--ease);
-}
-
-.card:hover .price {
-  transform: rotate(0deg) scale(1.04);
-}
-
-.price.big {
-  padding: 4px 14px;
-}
-
-.chip {
-  background: rgba(2, 165, 232, 0.12);
-  color: var(--blue-dark);
-}
-
-.toolbar {
-  border-left-color: var(--blue-logo);
-}
-
-.link-btn:hover {
-  color: var(--red-logo);
-}
-
-/* ---------- Footer y diálogo ---------- */
-
-.footer {
-  border-top: 6px solid var(--header-yellow);
-}
-
-.footer::before {
-  display: none;
-}
-
-dialog[open] {
-  border-top-color: var(--red-logo);
-}
-
-.chip-btn.active {
-  background: var(--header-yellow);
-  color: var(--ink);
-  border-color: var(--ink);
-  box-shadow: none;
-}
-
-/* El hover "pegado" de la etiqueta de precio no aplica en táctiles */
-@media (hover: none) and (pointer: coarse) {
-  .card:hover .price {
-    transform: rotate(-1.5deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .price,
   .card:hover .price {
     transform: none;
   }
-}
-
-/* ==========================================================
-   LAYOUT DE LA APP (footer al fondo + transición entre vistas)
-   ========================================================== */
-
-.app {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-}
-
-.app > main.container {
-  flex: 1 0 auto;
-  width: 100%;
-}
-
-/* Fundido suave al cambiar de vista */
-@keyframes view-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-main.container > * {
-  animation: view-in 0.3s var(--ease) both;
-}
-
-.detail {
-  padding: 24px 0;
 }
